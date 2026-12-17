@@ -320,7 +320,7 @@ h1 span{padding-bottom:.17em;margin-bottom:-.17em}
 .role-title{font-weight:700;font-size:clamp(1.26rem,2vw,2.06rem);line-height:1.18;letter-spacing:-.047em;margin:0 0 .42em;animation:arrive .8s .24s var(--ease) backwards}
 .intro p{font-size:clamp(1.04rem,1.45vw,1.46rem);max-width:min(39vw,638px);line-height:1.42;color:#bcc0ba;text-wrap:pretty}
 .figure{position:absolute;right:-3%;bottom:0;width:54.2%;height:100%;transform:none;aspect-ratio:auto;isolation:isolate}
-.figure #sculpture{position:absolute;bottom:-2%;left:-6%;width:113%;height:auto;opacity:.92;mask-image:linear-gradient(0deg,#0006 0%,#000 18%,#000 88%,#0000 100%);animation:none}
+.figure #sculpture{position:absolute;bottom:-2%;left:-6%;width:113%;height:auto;opacity:.38;mask-image:linear-gradient(0deg,#0006 0%,#000 18%,#000 88%,#0000 100%);animation:none}
 @media(min-width:761px) and (max-width:984px){.intro p{max-width:43vw}header .location{font-size:.9rem}header .location .split,header #zone{display:none}}
 @media(max-width:760px){
 header .location{font-size:.875rem;gap:7px;white-space:nowrap}
@@ -353,9 +353,18 @@ header .location svg{display:none}
 body{overflow-x:clip}
 .hero{z-index:2}
 .strap{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-.band{fill:none;stroke:var(--key);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
-.stitch{fill:none;stroke:#4f7414;stroke-width:1.3;stroke-dasharray:5 5}
-.pin{fill:#0d1611;stroke:#9aa198;stroke-width:3}
+/* Woven lanyard: three strokes on one path (lime piping, dark strap, cross-ribs); the text rides the same path */
+.strap path{fill:none;stroke-linejoin:round}
+/* stacked strokes, widest first: shadow, graphite base, a dashed stroke the inner base trims into two stitched edges, satin sheen, weave */
+.band-edge{stroke:#000;stroke-opacity:.55;stroke-width:19}
+.band{stroke:#1a201c;stroke-width:17}
+.band-stitch{stroke:#a7afa8;stroke-opacity:.55;stroke-width:14.2;stroke-dasharray:2.6 1.8}
+.band-inner{stroke:#1a201c;stroke-width:12.4}
+.band-sheen{stroke:#fff;stroke-opacity:.07;stroke-width:5}
+.band-weave{stroke:#fff;stroke-opacity:.035;stroke-width:12;stroke-dasharray:1 2}
+.band-text{font:700 6.4px DM,sans-serif;letter-spacing:.42em;fill:#cfd6cc}
+.band-text .dot{fill:var(--key)}
+.pin{fill:#0d1611;stroke:#b9c0b8;stroke-width:2.4}
 
 /* Fine grain so the flat black reads as a surface; one static tile, painted once */
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -369,7 +378,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .badge.live{visibility:visible}
 .badge.held{cursor:grabbing}
 .badge:focus-visible{outline:3px solid var(--key);outline-offset:6px;border-radius:18px}
-.badge:before{content:'';position:absolute;left:50%;top:-15px;width:30px;height:24px;margin-left:-15px;border-radius:6px;background:linear-gradient(#f1f3ee,#9aa198 60%,#6f766d);box-shadow:0 2px 4px #0009;z-index:1}
+.badge:before{content:'';position:absolute;left:50%;top:-15px;width:25px;height:23px;margin-left:-12.5px;border-radius:4px;background:linear-gradient(#0000 44%,#0005 46% 54%,#0000 56%),linear-gradient(90deg,#262b28,#767e78 20%,#e3e8e1 44%,#9aa29b 60%,#3a403c 86%,#262b28);box-shadow:inset 0 1px #fff6,inset 0 -1px #0008,0 3px 5px #000a;z-index:1} /* gunmetal crimp end with a pressed seam */
 /* Two-sided card: .badge-in turns in 3D, each face hides its back */
 @property --flip{syntax:'<angle>';inherits:false;initial-value:0deg}
 .badge-in{position:absolute;inset:0;transform-style:preserve-3d;transition:--flip .85s cubic-bezier(.2,.8,.2,1);transform:rotateY(calc(var(--ry,0deg) + var(--flip))) rotateX(var(--rx,0deg))}
@@ -520,7 +529,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
   <div class="figure">
    <canvas id="sculpture" width="1100" height="922" aria-hidden="true"></canvas>
-   <svg class="strap" aria-hidden="true"><path class="band"/><path class="stitch"/><circle class="pin" r="6"/></svg>
+   <svg class="strap" aria-hidden="true"><path class="band-edge"/><path class="band" id="lanyard"/><path class="band-stitch"/><path class="band-inner"/><path class="band-sheen"/><path class="band-weave"/><text class="band-text" dy=".36em"><textPath href="#lanyard" startOffset="16">CLAUDE CODE<tspan class="dot"> • </tspan>REACT<tspan class="dot"> • </tspan>LARAVEL<tspan class="dot"> • </tspan>TYPESCRIPT<tspan class="dot"> • </tspan>PYTHON<tspan class="dot"> • </tspan>FIGMA<tspan class="dot"> • </tspan>TAILWIND<tspan class="dot"> • </tspan>CODEX<tspan class="dot"> • </tspan>REMOTION<tspan class="dot"> • </tspan>MYSQL</textPath></text><circle class="pin" r="6"/></svg>
    <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="Mohammad Nurendi, Full-Stack Developer. ID badge: press to flip it, drag or use the arrow keys to swing it.">
    <div class="badge-in">
    <div class="face front">
@@ -636,34 +645,26 @@ a,button{-webkit-tap-highlight-color:transparent}
  </div>
 </dialog>
 <script>
-// Skill logos on a slowly turning globe behind the portrait. The logos come from the Tools list, so that list stays the one source.
-const orbit=[]
+// Project the contours of a stack of folded ribbons behind the portrait.
 function sculpt(el,t=0,mx=0,my=0,start=0,scroll=0){
- const c=el.getContext('2d'),s=el.width/680,{cos,sin,PI}=Math
- if(!orbit.length)document.querySelectorAll('.tools-run li:not([aria-hidden])').forEach((li,i,list)=>{
-  const img=new Image,svg=li.querySelector('svg'),y=1-2*(i+.5)/list.length,r=Math.sqrt(1-y*y),a=i*2.39996 // golden-angle spiral spreads them evenly
-  if(svg){const v=svg.cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',96);v.setAttribute('height',96);v.setAttribute('fill',svg.style.getPropertyValue('--c').trim()||'#eef1ea');img.src='data:image/svg+xml,'+encodeURIComponent(v.outerHTML)}
-  else img.src=li.querySelector('img').src
-  img.onload=()=>sculpt(el,...orbit.last) // a still page draws once, so redraw as each logo arrives
-  orbit.push({img,p:[cos(a)*r,y,sin(a)*r]})
- })
- orbit.last=[t,mx,my,start,scroll]
- c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,680,570)
- const yaw=t*.24+mx*.7+scroll*1.4,tilt=.38-my*.3+scroll*.2,R=212*(1-.3*start),cx=360+mx*12,cy=290+my*8,fade=1-start
- // orbit rings in the accent, the one place this scene keeps the lime
- c.lineWidth=1.2
- for(const [k,w] of [[1.24,.3],[1.5,.14]]){c.strokeStyle=`rgba(184,249,67,${w*fade})`;c.beginPath();c.ellipse(cx,cy,R*k,R*k*sin(tilt)+4,0,0,2*PI);c.stroke()}
- orbit.map(({img,p:[x,y,z]},i)=>{
-  const x1=x*cos(yaw)+z*sin(yaw),z1=z*cos(yaw)-x*sin(yaw)
-  return {img,i,x:x1,y:y*cos(tilt)-z1*sin(tilt),z:z1*cos(tilt)+y*sin(tilt)}
- }).sort((a,b)=>a.z-b.z).forEach(({img,i,x,y,z})=>{
-  const k=1/(1-z*.3),size=76*k,X=cx+x*R*k,Y=cy+y*R*k+sin(t*1.4+i*1.7)*5
-  c.globalAlpha=(.38+.62*(z+1)/2)*fade
-  c.beginPath();c.roundRect(X-size/2,Y-size/2,size,size,size*.28)
-  c.fillStyle="#18241c";c.fill();c.strokeStyle="rgba(205,250,140,.3)";c.lineWidth=1;c.stroke()
-  if(img.complete&&img.naturalWidth){const q=size*.58;c.drawImage(img,X-q/2,Y-q/2,q,q)}
- })
- c.globalAlpha=1
+ const c=el.getContext('2d'),s=el.width/680,{cos,sin}=Math;
+ c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,680,570);
+ let shift=mx*23,vert=my*15,spin=t*.47;
+ let points=[[-260,209],[-148,-167],[-74,-167],[97,52],[175,-177],[254,-177],[141,203],[79,203],[-100,-28],[-175,209]];
+ function ribbon(i){
+  let q=i/18,roll=-.084+.085*sin(spin+q*.93)+q*.045+mx*.115+.15*scroll;
+  let cx=338+38-81*q+shift*(.75-q), cy=256+112*q+vert*(1-.43*q)+13*cos(spin+.96*q)+start*280*q+scroll*85*q;
+  let X=1-q*.024+sin(t*.42)*.03+q*scroll*.055;
+  const ps=points.map(([x,y])=>[cx+cos(roll)*x*X-sin(roll)*y,cy+sin(roll)*x*X+cos(roll)*y*(1-.05*q)]);
+  const offset=(a,b,k)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]);return [a[0]+(b[0]-a[0])*k/d,a[1]+(b[1]-a[1])*k/d]};
+  c.beginPath();ps.forEach((p,j)=>{let a=offset(p,ps[(j+9)%10],12),b=offset(p,ps[(j+1)%10],12);if(!j)c.moveTo(...a);else c.lineTo(...a);c.quadraticCurveTo(...p,...b)});c.closePath();
+  let sweep=.5+.5*sin(spin*1.9-i*.26),a=.3+.45*sweep;
+  const l=c.createLinearGradient(34,130,610,458)
+  l.addColorStop(0,'rgba(184,249,67,'+a*.77+')');l.addColorStop(.24,'rgba(169,231,66,'+a+')');l.addColorStop(.55,'rgba(122,174,40,'+a*.55+')');l.addColorStop(.87,'rgba(185,252,75,'+a+')');l.addColorStop(1,'rgba(159,224,49,'+a*.5+')');
+  c.lineWidth=i===0?1.9:1.12;c.strokeStyle=l;c.stroke();
+  if(i===0){let f=c.createLinearGradient(120,54,380,490);f.addColorStop(0,'#b8f7483f');f.addColorStop(.3,'#b8f74812');f.addColorStop(1,'#b8f74800');c.fillStyle=f;c.fill()}
+ }
+ for(let i=18;i>=0;i--)ribbon(i)
 }
 
 const $=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>[...p.querySelectorAll(s)];
@@ -796,7 +797,7 @@ box.onpointermove=e=>{if(e.pointerType==='touch'||frozen)return;let r=box.getBou
 box.onpointerleave=()=>{ex=ey=0}
 
 // Hanging badge: a Verlet rope from the header line, the card is a rigid two-point body at its end.
-const tilt=matchMedia('(pointer:coarse)').matches?.35:1,badge=$('.badge'),card=$('.badge-in'),band=$('.band'),stitch=$('.stitch'),pin=$('.pin'),SEG=10,STEP=1000/60
+const tilt=matchMedia('(pointer:coarse)').matches?.35:1,badge=$('.badge'),card=$('.badge-in'),bands=all('.strap path'),pin=$('.pin'),SEG=10,STEP=1000/60,GIVE=.14,REACH=1.9,SAG=5.2
 let pts=[],anchor=[0,0],seg=0,cardH=0,bw=0,grab=null,swing=0,acc=0,last=0,rest=0
 function hangMeasure(){
  const W=box.clientWidth,H=box.clientHeight
@@ -810,20 +811,21 @@ function hangPlace(a){ // lay rope and card in a straight line, a = angle from v
   pts.push({x,y,px:x,py:y,w:i===0?0:i>=SEG?.3:1})
  }
 }
-function link(p,q,len,slack){
+function link(p,q,len,slack,give=1){ // give<1 only pulls part of the way back, so the strap stretches like elastic
  const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1
  if(slack&&d<=len)return
- const k=(d-len)/d/(p.w+q.w);p.x+=dx*k*p.w;p.y+=dy*k*p.w;q.x-=dx*k*q.w;q.y-=dy*k*q.w
+ const k=(d-len)/d/(p.w+q.w)*give;p.x+=dx*k*p.w;p.y+=dy*k*p.w;q.x-=dx*k*q.w;q.y-=dy*k*q.w
 }
 function hangStep(){
  for(const p of pts){
   if(!p.w)continue
-  let vx=(p.x-p.px)*.98,vy=(p.y-p.py)*.98;const s=Math.hypot(vx,vy);if(s>45){vx*=45/s;vy*=45/s}
+  const damp=p.w<1?.955:.98;let vx=(p.x-p.px)*damp,vy=(p.y-p.py)*damp; // the card loses more, so a release bounces a few times, not forever
+  const s=Math.hypot(vx,vy);if(s>45){vx*=45/s;vy*=45/s}
   p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+.55
  }
  pts[0].x=anchor[0];pts[0].y=anchor[1]
  for(let k=0;k<14;k++){
-  for(let i=0;i<SEG;i++)link(pts[i],pts[i+1],seg,true)
+  for(let i=0;i<SEG;i++)link(pts[i],pts[i+1],Math.max(seg*.3,seg-SAG),true,GIVE) // SAG: px each segment stretches under the card, so it rests at seg
   link(pts[SEG],pts[SEG+1],cardH,false)
   if(grab){ // move the card so the grabbed spot follows the pointer
    const T=pts[SEG],B=pts[SEG+1],dx=grab.x-(T.x+(B.x-T.x)*grab.t),dy=grab.y-(T.y+(B.y-T.y)*grab.t)
@@ -837,7 +839,7 @@ function hangDraw(){
  card.style.setProperty('--ry',ry+'deg');card.style.setProperty('--rx',clamp((B.py-B.y)*1.5*tilt,18*tilt)+'deg');card.style.setProperty('--sheen',ry*3+'%')
  let d=`M${pts[0].x} ${pts[0].y}`
  for(let i=1;i<SEG;i++){const p=pts[i],q=pts[i+1];d+=` Q${p.x} ${p.y} ${(p.x+q.x)/2} ${(p.y+q.y)/2}`}
- d+=` L${T.x} ${T.y}`;band.setAttribute('d',d);stitch.setAttribute('d',d)
+ d+=` L${T.x} ${T.y}`;bands.forEach(b=>b.setAttribute('d',d))
  pin.setAttribute('cx',anchor[0]);pin.setAttribute('cy',anchor[1])
 }
 function hangTick(ts){
@@ -863,7 +865,7 @@ badge.onpointerdown=e=>{
 badge.onpointermove=e=>{
  const [x,y]=local(e)
  if(grab){ // keep the target within the rope's reach
-  const dx=x-anchor[0],dy=y-anchor[1],max=SEG*seg+grab.t*cardH,k=Math.min(1,max/(Math.hypot(dx,dy)||1))
+  const dx=x-anchor[0],dy=y-anchor[1],max=SEG*seg*REACH+grab.t*cardH,k=Math.min(1,max/(Math.hypot(dx,dy)||1))
   grab.x=anchor[0]+dx*k;grab.y=anchor[1]+dy*k
  }else if(e.pointerType==='mouse'&&canRun()){pts[SEG+1].px-=e.movementX*.2;wake()} // brushing past nudges it
 }
@@ -905,12 +907,14 @@ function tick(ts){
  }
  loop=requestAnimationFrame(tick)
 }
-const seen=new Set(),running=new Set()
-function reveal(el){
- if(seen.has(el)||!canRun())return
- seen.add(el)
+const running=new Set()
+// Build each reveal up front and hold it on its first frame, so the element waits hidden and plays once it is well in view.
+// (Starting it at the first visible pixel meant tall cards on phones finished animating below the fold.)
+function prepare(el){
+ if(!canRun())return
+ el.jobs=[]
  const opts={duration:860,easing:'cubic-bezier(.16,1,.3,1)',delay:0};
- function run(element,frames,overrides={}){let job=element.animate(frames,{...opts,...overrides,fill:'backwards'});running.add(job);job.onfinish=()=>running.delete(job)}
+ function run(element,frames,overrides={}){let job=element.animate(frames,{...opts,...overrides,fill:'backwards'});job.pause();el.jobs.push(job);running.add(job);job.onfinish=()=>running.delete(job)}
  if(el.classList.contains('flagship')){
   for(let [i,s] of ['.lower','.stairs','.upper'].entries())run($(s,el),[{opacity:0,transform:'translateY('+(i===2?-14:15)+'%)'},{opacity:1,transform:'translateY(0%)'}],{duration:1040,delay:100*i})
   run($('.office-copy',el),[{opacity:.26,transform:'translateX(-15px)'},{opacity:1,transform:'translateX(0)'}])
@@ -924,10 +928,15 @@ const watcher=new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
   if(target===box){visible=isIntersecting;sync()}
   else if(target.classList.contains('films')){filmVisible=isIntersecting;videos()}
-  else if(isIntersecting){reveal(target);watcher.unobserve(target)}
  })
 },{threshold:.07})
-;[box,$('.films'),...all('.sectHead,#expertise>div:first-child,#experience>h2,.roles>li,.extra,.project,.outro,.reach,.services>div')].forEach(e=>watcher.observe(e))
+;[box,$('.films')].forEach(e=>watcher.observe(e))
+const shown=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting,boundingClientRect:r})=>{
+ if(!isIntersecting&&r.top>0)return // still below the trigger line
+ target.jobs?.forEach(job=>isIntersecting?job.play():job.finish()) // already scrolled past (reload mid-page): just show it
+ shown.unobserve(target)
+}),{rootMargin:'0px 0px -18% 0px'})
+all('.sectHead,#expertise>div:first-child,#experience>h2,.roles>li,.extra,.project,.outro,.reach,.services>div').forEach(e=>{prepare(e);shown.observe(e)})
 function sync(){
  html.classList.toggle('still',frozen)
  if(!canRun()||!visible||panel.open){
