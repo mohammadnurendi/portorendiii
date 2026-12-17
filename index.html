@@ -376,9 +376,10 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .badge.flipped .badge-in{--flip:180deg}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 50% 38%,#2f5a3e,#14241a 62%,#0d1611);box-shadow:inset 0 0 0 1px #ffffff1f,0 34px 60px -22px #000e,0 10px 22px -10px #000b}
 .back{transform:rotateY(180deg)}
-.qr-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9em;padding:.6em 0}
-.qr{width:62%;max-height:100%;padding:7%;box-sizing:content-box;background:#f4f5ef;color:#0b120a;border-radius:10px;shape-rendering:crispEdges}
-.back-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#cfe0d3}
+.back{container-type:size}
+.qr-wrap{flex:1;min-height:0;display:grid;place-items:center}
+/* sized by the card height too, so the code never runs under the name strip */
+.qr{width:58%;width:min(64cqw,100cqh - 8em);aspect-ratio:1;box-sizing:border-box;padding:7%;background:#f4f5ef;color:#0b120a;border-radius:10px;shape-rendering:crispEdges}
 .face:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#ffffff1c 47%,transparent 58%);transform:translateX(var(--sheen,0%))}
 .slot{flex:none;width:48px;height:8px;margin:14px auto 0;border-radius:8px;background:#060807;box-shadow:inset 0 1px 2px #000}
 .badge-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%;filter:grayscale(1) contrast(1.08)}
@@ -391,7 +392,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .badge-meta b{display:block;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.05;letter-spacing:-.045em}
 .badge-meta small{display:block;margin-top:.3em;font-size:.78rem;letter-spacing:-.01em;opacity:.72}
 /* Phones: small enough that the whole card hangs inside the first screen */
-@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta{padding:.7em .8em .75em;gap:8px}.badge-meta b{font-size:.86rem;white-space:nowrap}.badge-meta small{font-size:.7rem;white-space:nowrap}.badge-meta em{font-size:.52rem;margin-bottom:.35em;white-space:nowrap}.code{width:16px;padding-left:7px;background-position:7px 0;background-size:16px 100%}.qr{width:58%}}
+@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta{padding:.7em .8em .75em;gap:8px}.badge-meta b{font-size:.86rem;white-space:nowrap}.badge-meta small{font-size:.7rem;white-space:nowrap}.badge-meta em{font-size:.52rem;margin-bottom:.35em;white-space:nowrap}.code{width:16px;padding-left:7px;background-position:7px 0;background-size:16px 100%}}
 
 /* Availability badge */
 .status{display:flex;align-items:center;gap:.65em;width:fit-content;margin-bottom:1.5em;padding:.42em .95em .42em .8em;border:1px solid var(--edge);border-radius:100px;font-size:clamp(.84rem,.98vw,.98rem);color:#d6dbd3;letter-spacing:-.015em;animation:arrive .8s var(--ease) backwards}
@@ -524,8 +525,8 @@ a,button{-webkit-tap-highlight-color:transparent}
    </div>
    <div class="face back">
    <span class="slot"></span>
-   <span class="qr-wrap"><svg class="qr" viewBox="0 0 33 33" aria-hidden="true"><path stroke="currentColor" d="M0 0.5h7m2 0h2m2 0h2m2 0h2m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h2m1 0h2m3 0h2m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h4m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h7m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h6m1 0h6m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h5m4 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h2m2 0h2m3 0h1m-25 1h1m5 0h1m1 0h2m1 0h4m2 0h2m3 0h2m1 0h2m2 0h3m-28 1h2m2 0h1m4 0h3m2 0h2m3 0h1m4 0h4m-32 1h5m1 0h4m1 0h1m1 0h3m4 0h1m1 0h1m1 0h1m3 0h1m1 0h2m-32 1h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h5m1 0h1m-33 1h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h3m5 0h3m3 0h2m-33 1h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h3m3 0h5m2 0h3m-28 1h5m5 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m-32 1h6m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-33 1h3m4 0h2m2 0h1m1 0h4m1 0h3m2 0h4m2 0h4m-33 1h3m2 0h2m1 0h2m2 0h2m1 0h1m1 0h7m1 0h1m1 0h1m1 0h2m1 0h1m-33 1h2m1 0h2m2 0h1m4 0h3m1 0h1m1 0h3m1 0h2m4 0h4m-29 1h1m1 0h5m1 0h1m2 0h2m2 0h3m3 0h2m2 0h2m1 0h1m-32 1h3m2 0h1m4 0h3m5 0h4m1 0h1m4 0h2m-30 1h1m2 0h4m1 0h3m6 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-32 1h1m2 0h1m5 0h2m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m2 0h2m1 0h1m-33 1h2m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h2m3 0h5m3 0h1m-25 1h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m4 0h1m5 0h4m1 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h2m2 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h2m2 0h1m1 0h1m2 0h3m1 0h2m-33 1h1m5 0h1m5 0h3m3 0h2m3 0h1m1 0h1m1 0h2m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg><span class="back-label">Scan to hire me</span></span>
-   <span class="badge-meta"><span><b>Available for new projects</b><small>Hire me on Upwork</small></span></span>
+   <span class="qr-wrap"><svg class="qr" viewBox="0 0 33 33" aria-hidden="true"><path stroke="currentColor" d="M0 0.5h7m2 0h2m2 0h2m2 0h2m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h2m1 0h2m3 0h2m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h4m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h7m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h6m1 0h6m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h5m4 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h2m2 0h2m3 0h1m-25 1h1m5 0h1m1 0h2m1 0h4m2 0h2m3 0h2m1 0h2m2 0h3m-28 1h2m2 0h1m4 0h3m2 0h2m3 0h1m4 0h4m-32 1h5m1 0h4m1 0h1m1 0h3m4 0h1m1 0h1m1 0h1m3 0h1m1 0h2m-32 1h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h5m1 0h1m-33 1h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h3m5 0h3m3 0h2m-33 1h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h3m3 0h5m2 0h3m-28 1h5m5 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m-32 1h6m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-33 1h3m4 0h2m2 0h1m1 0h4m1 0h3m2 0h4m2 0h4m-33 1h3m2 0h2m1 0h2m2 0h2m1 0h1m1 0h7m1 0h1m1 0h1m1 0h2m1 0h1m-33 1h2m1 0h2m2 0h1m4 0h3m1 0h1m1 0h3m1 0h2m4 0h4m-29 1h1m1 0h5m1 0h1m2 0h2m2 0h3m3 0h2m2 0h2m1 0h1m-32 1h3m2 0h1m4 0h3m5 0h4m1 0h1m4 0h2m-30 1h1m2 0h4m1 0h3m6 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-32 1h1m2 0h1m5 0h2m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m2 0h2m1 0h1m-33 1h2m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h2m3 0h5m3 0h1m-25 1h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m4 0h1m5 0h4m1 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h2m2 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h2m2 0h1m1 0h1m2 0h3m1 0h2m-33 1h1m5 0h1m5 0h3m3 0h2m3 0h1m1 0h1m1 0h2m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg></span>
+   <span class="badge-meta"><span><em>Upwork</em><b>Scan to hire me</b><small>Open for new projects</small></span></span>
    </div>
    </div>
    </div>
@@ -782,7 +783,7 @@ box.onpointermove=e=>{if(e.pointerType==='touch'||frozen)return;let r=box.getBou
 box.onpointerleave=()=>{ex=ey=0}
 
 // Hanging badge: a Verlet rope from the header line, the card is a rigid two-point body at its end.
-const badge=$('.badge'),card=$('.badge-in'),band=$('.band'),stitch=$('.stitch'),pin=$('.pin'),SEG=10,STEP=1000/60
+const tilt=matchMedia('(pointer:coarse)').matches?.35:1,badge=$('.badge'),card=$('.badge-in'),band=$('.band'),stitch=$('.stitch'),pin=$('.pin'),SEG=10,STEP=1000/60
 let pts=[],anchor=[0,0],seg=0,cardH=0,bw=0,grab=null,swing=0,acc=0,last=0,rest=0
 function hangMeasure(){
  const W=box.clientWidth,H=box.clientHeight
@@ -818,9 +819,9 @@ function hangStep(){
  }
 }
 function hangDraw(){
- const T=pts[SEG],B=pts[SEG+1],clamp=(v,m)=>Math.max(-m,Math.min(m,v)),ry=clamp((B.x-B.px)*2.4,38)
+ const T=pts[SEG],B=pts[SEG+1],clamp=(v,m)=>Math.max(-m,Math.min(m,v)),ry=clamp((B.x-B.px)*2.4*tilt,38*tilt)
  badge.style.transform=`translate(${T.x-bw/2}px,${T.y}px) rotate(${-Math.atan2(B.x-T.x,B.y-T.y)}rad)`
- card.style.setProperty('--ry',ry+'deg');card.style.setProperty('--rx',clamp((B.py-B.y)*1.5,18)+'deg');card.style.setProperty('--sheen',ry*3+'%')
+ card.style.setProperty('--ry',ry+'deg');card.style.setProperty('--rx',clamp((B.py-B.y)*1.5*tilt,18*tilt)+'deg');card.style.setProperty('--sheen',ry*3+'%')
  let d=`M${pts[0].x} ${pts[0].y}`
  for(let i=1;i<SEG;i++){const p=pts[i],q=pts[i+1];d+=` Q${p.x} ${p.y} ${(p.x+q.x)/2} ${(p.y+q.y)/2}`}
  d+=` L${T.x} ${T.y}`;band.setAttribute('d',d);stitch.setAttribute('d',d)
