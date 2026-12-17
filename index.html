@@ -381,12 +381,17 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .back-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#cfe0d3}
 .face:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#ffffff1c 47%,transparent 58%);transform:translateX(var(--sheen,0%))}
 .slot{flex:none;width:48px;height:8px;margin:14px auto 0;border-radius:8px;background:#060807;box-shadow:inset 0 1px 2px #000}
-.badge-photo{flex:1;width:calc(100% - 20px);min-height:0;margin:10px auto 10px;object-fit:cover;object-position:60% 30%;border-radius:8px;filter:grayscale(1) contrast(1.08)}
+.badge-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%;filter:grayscale(1) contrast(1.08)}
+.front:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0d1611c0,transparent 22%,transparent 62%,#0d1611a0)}
+.front .slot,.front .badge-meta{position:relative;z-index:2}
+.front .badge-meta{margin-top:auto}
+.badge-meta em{display:block;margin-bottom:.45em;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;opacity:.6}
+.code{flex:none;align-self:stretch;width:30px;border-left:1px solid #0b120a33;padding-left:10px;box-sizing:content-box;background:repeating-linear-gradient(90deg,#0b120a 0 2px,transparent 2px 4px,#0b120a 4px 5px,transparent 5px 8px,#0b120a 8px 11px,transparent 11px 13px) 10px 0/30px 100% no-repeat;opacity:.8}
 .badge-meta{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:.9em 1.05em 1em;background:var(--key);color:#0b120a}
 .badge-meta b{display:block;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.05;letter-spacing:-.045em}
 .badge-meta small{display:block;margin-top:.3em;font-size:.78rem;letter-spacing:-.01em;opacity:.72}
 /* Phones: small enough that the whole card hangs inside the first screen */
-@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta b{font-size:.92rem}.qr{width:58%}}
+@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta{padding:.7em .8em .75em;gap:8px}.badge-meta b{font-size:.86rem;white-space:nowrap}.badge-meta small{font-size:.7rem;white-space:nowrap}.badge-meta em{font-size:.52rem;margin-bottom:.35em;white-space:nowrap}.code{width:16px;padding-left:7px;background-position:7px 0;background-size:16px 100%}.qr{width:58%}}
 
 /* Availability badge */
 .status{display:flex;align-items:center;gap:.65em;width:fit-content;margin-bottom:1.5em;padding:.42em .95em .42em .8em;border:1px solid var(--edge);border-radius:100px;font-size:clamp(.84rem,.98vw,.98rem);color:#d6dbd3;letter-spacing:-.015em;animation:arrive .8s var(--ease) backwards}
@@ -514,8 +519,8 @@ a,button{-webkit-tap-highlight-color:transparent}
    <div class="badge-in">
    <div class="face front">
    <span class="slot"></span>
-   <img class="badge-photo" src="assets/rendi-badge.webp" alt="" width="600" height="698">
-   <span class="badge-meta"><span><b>Mohammad Nurendi</b><small>Full-Stack Developer</small></span></span>
+   <img class="badge-photo" src="assets/rendi-badge.webp" alt="" width="600" height="882">
+   <span class="badge-meta"><span><em>Developer ID · 2026</em><b>Mohammad Nurendi</b><small>Full-Stack Developer</small></span><i class="code" aria-hidden="true"></i></span>
    </div>
    <div class="face back">
    <span class="slot"></span>
