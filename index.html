@@ -74,7 +74,7 @@ h1 span:last-child{--glint:var(--white)}
 @keyframes arrive{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 .figure{position:absolute;right:-3.2%;width:53%;aspect-ratio:680/570;display:grid;align-items:center;transform:translateY(1.5%);touch-action:pan-y}
 #sculpture{width:100%;height:100%;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 95%,transparent);animation:arrive 1.15s var(--ease) backwards}
-.work,#expertise,footer{border-top:1px solid var(--edge)}
+.work,#expertise,#experience,footer{border-top:1px solid var(--edge)}
 .sectHead,.outro,.keyline,.bar,.foot{justify-content:space-between}
 .sectHead{padding:clamp(25px,2.25vw,40px) 0}
 h2{font-size:clamp(2.1rem,3.35vw,3.55rem);margin-left:-.03em}
@@ -115,7 +115,7 @@ h2{font-size:clamp(2.1rem,3.35vw,3.55rem);margin-left:-.03em}
 .paper,.paper-portal,.wide,.narrow{position:absolute;box-shadow:0 25px 46px -19px #26150b99,0 2px 7px #7951322e;border-radius:8px}
 .paper{width:79%;top:9%;left:8%;transform:rotate(-4deg);border:3px solid #fff}
 .paper-portal{width:47%;right:4.5%;bottom:6%;position:absolute;transform:rotate(5deg);border:3px solid #fff}
-.sports{background:linear-gradient(125deg,#35403c,#707b76 55%,#364239)}
+.sports{background:linear-gradient(125deg,#3a2c2c,#7a6767 55%,#3b2d2d)}
 .wide,.narrow{box-shadow:0 14px 21px -3px #10191288;outline:1px solid #707472}
 .wide{width:78%;top:8.9%;left:7.7%;border:clamp(3px,.38vw,6px) solid #151918;border-radius:13px}
 .narrow{width:19.5%;right:6.4%;bottom:5.7%;border:clamp(2px,.25vw,4px) solid #111517;border-radius:14% / 6.7%}
@@ -346,7 +346,7 @@ header .location{font-size:.875rem;gap:7px;white-space:nowrap}
 .role-title{font-size:clamp(1rem,5.2vw,1.72rem);letter-spacing:-.05em}
 .intro p{font-size:clamp(1rem,3.85vw,1.25rem);max-width:27em;line-height:1.45;margin-top:.5em}
 .intro .button{margin-top:1.3em}
-.figure{position:relative;right:auto;width:min(111%,558px);height:auto;aspect-ratio:.92;margin:32px -5.5% 0}
+.figure{position:relative;right:auto;width:min(111%,558px);height:auto;aspect-ratio:1.05;margin:10px -5.5% 0}
 .figure #sculpture{width:108%;left:-4%;bottom:-2%}
 header .location .split,header #zone{display:none}
 }
@@ -378,8 +378,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
 /* Section rules draw in from the left as they scroll into view */
 @supports (animation-timeline:view()){
- :is(.work,#expertise,footer){position:relative;border-top-color:transparent}
- :is(.work,#expertise,footer):before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--edge);transform-origin:0;animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+ :is(.work,#expertise,#experience,footer){position:relative;border-top-color:transparent}
+ :is(.work,#expertise,#experience,footer):before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--edge);transform-origin:0;animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
 .badge{position:absolute;left:0;top:0;width:clamp(210px,19.5vw,300px);aspect-ratio:.68;transform-origin:50% 0;perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:3;visibility:hidden;will-change:transform}
 .badge.live{visibility:visible}
@@ -401,7 +401,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .badge-meta{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:.9em 1.05em 1em;background:var(--key);color:#0b120a}
 .badge-meta b{display:block;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.05;letter-spacing:-.045em}
 .badge-meta small{display:block;margin-top:.3em;font-size:.78rem;letter-spacing:-.01em;opacity:.72}
-@media(max-width:760px){.badge{width:min(52vw,250px)}}
+/* Phones: small enough that the whole card hangs inside the first screen */
+@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta b{font-size:.92rem}.back-label{margin-top:1.2em}}
 
 /* Availability badge */
 .status{display:flex;align-items:center;gap:.65em;width:fit-content;margin-bottom:1.5em;padding:.42em .95em .42em .8em;border:1px solid var(--edge);border-radius:100px;font-size:clamp(.84rem,.98vw,.98rem);color:#d6dbd3;letter-spacing:-.015em;animation:arrive .8s var(--ease) backwards}
@@ -425,39 +426,19 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .art:after{mix-blend-mode:soft-light;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--tone,#fff) 80%,transparent),transparent 62%)}
 /* Each card glows in its project's colour, matching the drawer theme it opens */
 .project[data-case="1"]{--tone:#ff8a3d}
-.project[data-case="2"]{--tone:#c8f53a}
+.project[data-case="2"]{--tone:#ff6b5e}
 .project[data-case="3"]{--tone:#ec7a4a}
 .project[data-case="4"]{--tone:#f3c544}
 @media(hover:hover) and (pointer:fine){.flagship:hover:after,.project:hover .art:after{opacity:1}}
 .still .flagship:after,.still .art:after{display:none}
 
-/* Scroll-driven: progress line and headings, compositor-only, skipped where unsupported */
+/* Scroll progress line, compositor-only, skipped where unsupported */
 @supports (animation-timeline:view()){
  html:not(.still) body:before{content:'';position:fixed;inset:0 0 auto;height:2px;background:var(--key);transform-origin:0;z-index:20;animation:grow linear both;animation-timeline:scroll(root)}
- :is(.sectHead h2,#expertise h2,.outro h2){animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
 }
 @keyframes grow{from{transform:scaleX(0)}}
-@keyframes rise{from{opacity:0;transform:translateY(.5em)}}
 
-/* Drawer scroll parallax: a single screenshot drifts slower than the text around it */
-@supports (animation-timeline:view()){
- .shot:not(.phones):not(.clip) img{animation:drift linear both;animation-timeline:view();animation-range:cover}
-}
-@keyframes drift{from{transform:translateY(-3.5%) scale(1.08)}to{transform:translateY(3.5%) scale(1.08)}}
 
-/* Scroll parallax. It uses the separate `translate` property, so it stacks on the hover and reveal transforms instead of replacing them */
-@supports (animation-timeline:view()){
- .intro{animation:recede linear both;animation-timeline:scroll(root);animation-range:0 90vh}
- :is(.paper,.paper-portal,.wide,.narrow,.lower,.upper,.films img,.films video){animation:depth linear both;animation-timeline:view();animation-range:cover}
- .paper,.wide,.lower{--z:3%}
- .upper{--z:7%}
- .paper-portal,.narrow{--z:13%}
- .films img,.films video{--z:-4%;scale:1.1}
- .outro h2 span{display:inline-block;animation:drop linear both;animation-timeline:view();animation-range:entry 40% cover 45%}
-}
-@keyframes recede{to{translate:0 8vh;opacity:0}} /* 8vh stays inside the hero's bottom padding, so it never covers the next heading */
-@keyframes depth{from{translate:0 var(--z)}to{translate:0 calc(-1*var(--z))}}
-@keyframes drop{from{transform:translateY(-1.2em) scale(.3);opacity:0}70%{transform:translateY(.06em) scale(1.15);opacity:1}}
 
 /* Badge hint, hidden once the card has been touched */
 .hint{position:absolute;top:10px;left:calc(50% + 22px);z-index:2;font-size:.8rem;color:var(--muted);letter-spacing:-.01em;pointer-events:none;white-space:nowrap;animation:arrive .8s 1.8s var(--ease) backwards;transition:opacity .5s}
@@ -470,15 +451,53 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 a,button{-webkit-tap-highlight-color:transparent}
 .button.primary{position:relative;overflow:hidden;isolation:isolate}
 .button.primary:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,#ffffffa8 50%,transparent 65%);transform:translateX(-110%)}
-@media(hover:none){
- .art,.flagship{transition:transform .35s var(--ease)}
- .project:active .art,.flagship:active{transform:scale(.975)}
- .button.primary:after{animation:shine 4.5s 2.2s ease-in-out infinite}
+@media(hover:none){.button.primary:after{animation:shine 7s 2.5s cubic-bezier(.45,0,.25,1) infinite}}
+@keyframes shine{0%{transform:translateX(-110%)}22%,100%{transform:translateX(110%)}}
+/* On phones the drawer covers the whole screen, so the page behind need not scale */
+@media(max-width:760px){html:has(dialog[open]:not(.closing)) .shell{transform:none}}
+/* Experience, education and languages: same 40/60 split as Expertise */
+#experience{padding:clamp(36px,3.6vw,68px) 0;display:grid;grid-template-columns:40% 60%;align-items:start}
+.roles{list-style:none;margin:0;padding:0}
+.roles>li{padding:1.5em 0;border-top:1px solid #313732}
+.roles>li:first-child{border-top:0;padding-top:.2em}
+.when{font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:.45em}
+.roles h3{font-size:clamp(1.3rem,1.8vw,1.9rem);letter-spacing:-.05em;line-height:1.15}
+.roles h3 span{font-weight:400;color:var(--muted);font-size:.62em;letter-spacing:-.02em;margin-left:.25em;white-space:nowrap}
+.org{color:#c8ccc6;margin-top:.3em;font-size:clamp(1rem,1.2vw,1.15rem)}
+.roles ul{margin:.9em 0 0;padding:0;list-style:none;color:var(--muted);font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.5}
+.roles ul li{position:relative;padding-left:1.1em}
+.roles ul li+li{margin-top:.35em}
+.roles ul li:before{content:'';position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--key)}
+.extra{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--gap);margin-top:.6em;padding-top:1.6em;border-top:1px solid #313732}
+.extra .label{font-size:.8rem;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.9em}
+.extra b{display:block;font-size:1.25rem;letter-spacing:-.04em;line-height:1.25}
+.extra p{color:#c8ccc6;font-size:1rem;line-height:1.5;margin-top:.35em}
+.extra .thesis{color:var(--muted)}
+.langs{list-style:none;margin:0;padding:0}
+.langs li{display:flex;justify-content:space-between;gap:1em;padding:.55em 0;border-bottom:1px solid #313732;font-size:1.05rem}
+.langs li:first-child{padding-top:0}
+.langs span{color:var(--muted)}
+/* Contact links under the closing call to action */
+.reach{list-style:none;margin:0;padding:0 0 clamp(40px,4vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.reach a{display:block;padding-top:1.1em;border-top:1px solid var(--edge);font-size:clamp(1rem,1.2vw,1.2rem);overflow-wrap:anywhere;transition:color .3s}
+.reach span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35em;transition:none}
+.reach a:after{content:' ↗';color:var(--key);display:inline-block;transition:transform .4s var(--ease)}
+.reach a:hover{color:var(--key)}
+.reach a:hover:after{transform:translate(2px,-2px)}
+.visit{display:inline-block;margin:-10px 0 26px;color:var(--key);font-weight:700;font-size:1.05rem;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.visit:after{content:' ↗'}
+@media(max-width:760px){
+ #experience{display:block;padding:32px 0}
+ #experience>h2{margin-bottom:20px}
+ .extra{grid-template-columns:1fr;gap:28px}
+ .reach{grid-template-columns:1fr 1fr;gap:0 20px}
+ .reach a{padding:1em 0 1.1em}
 }
-@keyframes shine{0%{transform:translateX(-110%)}35%,100%{transform:translateX(110%)}}
+@media(max-width:505px){.reach{grid-template-columns:1fr}}
 .small-nav:not([hidden]) a{animation:arrive .5s var(--ease) backwards}
 .small-nav a:nth-child(2){animation-delay:.06s}
 .small-nav a:nth-child(3){animation-delay:.12s}
+.small-nav a:nth-child(4){animation-delay:.18s}
 
 </style>
 </head>
@@ -488,11 +507,11 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="shell">
 <header>
  <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5Q12 9 20 6.5M4 17.5Q12 15 20 17.5"/></svg>Based in Indonesia <span class="split"></span><time id="zone"></time></div>
- <nav aria-label="Main"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a></nav>
+ <nav aria-label="Main"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
  <a class="button outline" href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5" target="_blank" rel="noopener noreferrer">Hire me on Upwork</a>
  <button type="button" class="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="smNav"><i></i><i></i></button>
 </header>
-<nav class="small-nav" id="smNav" aria-label="Mobile" hidden><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a></nav>
+<nav class="small-nav" id="smNav" aria-label="Mobile" hidden><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 <main>
  <section class="hero" aria-labelledby="role">
   <div class="intro">
@@ -559,7 +578,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    </button>
    <button class="project" type="button" aria-haspopup="dialog" data-case="3" aria-label="View Wedding Invitation Game">
     <span class="art game">
-      <svg class="village" viewBox="0 0 900 490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a guest walking past a village pavilion">
+      <svg class="village" viewBox="0 0 900 490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Guest character walking through an illustrated wedding scene">
 <defs>
  <linearGradient id="sunshine" x2="0" y2="1"><stop stop-color="#75c2df"/><stop offset=".54" stop-color="#ffecc9"/><stop offset=".8" stop-color="#fff3c1"/></linearGradient>
  <linearGradient id="roof" x2=".34" y2=".84"><stop stop-color="#98512d"/><stop offset=".52" stop-color="#bf7240"/><stop offset="1" stop-color="#7f3f21"/></linearGradient>
@@ -629,13 +648,13 @@ a,button{-webkit-tap-highlight-color:transparent}
      <span><video src="assets/d6231ae3dd.mp4" poster="assets/c86585a43c.webp" muted playsinline loop preload="none" aria-hidden="true"></video></span>
     </span>
     <span class="keyline"><span class="proj-name">Pak Kades / Kampung Nol</span><svg aria-hidden="true"><use href="#plus"/></svg></span>
-    <span class="kind">Animated series made with React and Remotion</span>
+    <span class="kind">Animated Instagram series, about 60K followers</span>
    </button>
   </div>
  </section>
  <section id="expertise" aria-labelledby="expertiseTitle">
   <div><h2 id="expertiseTitle">Expertise</h2>
-  <div class="tools-run"><ul aria-label="Tools I use"><li>React</li><li>TypeScript</li><li>Laravel</li><li>Node.js</li><li>Three.js</li><li>Remotion</li><li>Ollama</li><li>Tailwind CSS</li><li>Figma</li><li>ElevenLabs</li><li aria-hidden="true">React</li><li aria-hidden="true">TypeScript</li><li aria-hidden="true">Laravel</li><li aria-hidden="true">Node.js</li><li aria-hidden="true">Three.js</li><li aria-hidden="true">Remotion</li><li aria-hidden="true">Ollama</li><li aria-hidden="true">Tailwind CSS</li><li aria-hidden="true">Figma</li><li aria-hidden="true">ElevenLabs</li></ul></div></div>
+  <div class="tools-run"><ul aria-label="Tools I use"><li>React</li><li>TypeScript</li><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Node.js</li><li>Vite</li><li>Three.js</li><li>Remotion</li><li>Ollama</li><li>Tailwind CSS</li><li>Figma</li><li>Flutter</li><li>Python</li><li>ElevenLabs</li><li aria-hidden="true">React</li><li aria-hidden="true">TypeScript</li><li aria-hidden="true">Laravel</li><li aria-hidden="true">PHP</li><li aria-hidden="true">MySQL</li><li aria-hidden="true">Node.js</li><li aria-hidden="true">Vite</li><li aria-hidden="true">Three.js</li><li aria-hidden="true">Remotion</li><li aria-hidden="true">Ollama</li><li aria-hidden="true">Tailwind CSS</li><li aria-hidden="true">Figma</li><li aria-hidden="true">Flutter</li><li aria-hidden="true">Python</li><li aria-hidden="true">ElevenLabs</li></ul></div></div>
   <div class="services">
    <div><h3><button aria-expanded="true" aria-controls="s1">Full-stack development<svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
     <div class="fold" id="s1"><p>I take a workflow from a Figma design to a working React interface and Laravel API. For LPM Itenas, that included access rules, revision history, and PDF watermarks.</p></div></div>
@@ -645,9 +664,32 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="fold" id="s3"><p>I use Three.js for interactive spaces and Remotion for animation. I also design browser games around touch controls, illustrated scenes, and sound.</p></div></div>
   </div>
  </section>
+ <section id="experience" aria-labelledby="experienceTitle">
+  <h2 id="experienceTitle">Experience</h2>
+  <div>
+   <ol class="roles">
+    <li><p class="when">Nov 2025 – May 2026</p><h3>Full-Stack Developer &amp; UI/UX Designer <span>Internship</span></h3><p class="org">UPT TIK, Institut Teknologi Nasional (Itenas) Bandung</p>
+     <ul><li>Designed and built the LPM Itenas Document Management System solo, from Figma design and approval to backend and frontend.</li><li>Built the Laravel 11 REST API from scratch: Sanctum auth, admin roles, API resources, form requests and seeders.</li><li>Built React, TypeScript and Tailwind features: PDF watermarking, document revision history, news filtering and paginated articles.</li><li>Used Claude as a pair programmer to speed up backend work and debugging.</li></ul></li>
+    <li><p class="when">Nov 2024 – Present</p><h3>Owner, Web &amp; AI Workflow Builder</h3><p class="org">Insafi Sports</p>
+     <ul><li>Built the jersey catalog and ordering website for traffic from Meta Ads.</li><li>Designed a three-layer AI agent setup (ads, customer service, management) that takes customers from first chat to closing.</li></ul></li>
+    <li><p class="when">Nov 2024 – Dec 2024</p><h3>UI Designer</h3><p class="org">Universitas Muhammadiyah Bandung</p>
+     <ul><li>Designed the interface for a radio broadcasting platform, from user flow and wireframes to interactive prototypes.</li></ul></li>
+   </ol>
+   <div class="extra">
+    <div><h3 class="label">Education</h3><b>Bachelor of Informatics</b><p>Institut Teknologi Nasional (Itenas) Bandung · Faculty of Industrial Technology · 2022 – Present</p><p class="thesis">Final project: cycling fatigue detection with a multimodal SVM, using heart rate, HRV, cadence, speed and perceived exertion.</p></div>
+    <div><h3 class="label">Languages</h3><ul class="langs"><li>Indonesian <span>Native</span></li><li>English <span>Conversational</span></li><li>Arabic <span>Conversational</span></li></ul></div>
+   </div>
+  </div>
+ </section>
 </main>
 <footer id="contact">
  <div class="outro"><h2>Have a project in mind?<br> Let’s build it<span>.</span></h2><a class="button primary" target="_blank" rel="noopener noreferrer" href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5">Hire me on Upwork</a></div>
+ <ul class="reach" aria-label="Contact links">
+  <li><a href="mailto:rozerrendi@gmail.com"><span>Email</span>rozerrendi@gmail.com</a></li>
+  <li><a href="https://github.com/mohammadnurendi" target="_blank" rel="noopener noreferrer"><span>GitHub</span>mohammadnurendi</a></li>
+  <li><a href="https://www.instagram.com/pakkades.genz/" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@pakkades.genz</a></li>
+  <li><a href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5" target="_blank" rel="noopener noreferrer"><span>Upwork</span>Mohammad Nurendi</a></li>
+ </ul>
  <div class="foot"><a href="#top" class="identity">Mohammad Nurendi</a><a href="#top" class="to-top">Back to top</a></div>
 </footer>
 </div>
@@ -690,25 +732,25 @@ const projects=[
 intro:'A custom jersey studio needs quick customer replies and a way to review them before sending.',
 sections:[['Four agents, with a human review step','I built a React app with four agents for customer service, Meta Ads analysis, lead strategy, and meeting notes. The server streams their steps to a 2D stage. Replies stay in draft form for review.'],['A separate 3D simulation','Seven roles act out orders, quality checks, and meetings in a two-story office. The 3D scenes use sample data. A simulated order moves from a customer request through a quality check to a quote.'],['How it connects','The Node.js server can use a local model through Ollama. The app supports signed WhatsApp webhooks and read-only Meta Ads insights. This portfolio preview has no live connections.']],
 tools:'React 19 · Three.js · Node.js · Ollama',
-shots:[['Office view','<img src="assets/office-view.webp" alt="Laptop and mobile views of the two-story office simulation">','Application preview · 3D simulation with sample data.',''],['Team meeting','<img src="assets/office-meeting.webp" alt="The office simulation during a team meeting">','Meeting simulation · Team members take turns following the agenda.','']]},
-{title:'LPM Itenas',role:'Solo Full-Stack Developer & UI Designer',
+shots:[['Office view','<img src="assets/office-view.webp" alt="AI agents working in a 3D office for a jersey studio">','Application preview · 3D simulation with sample data.',''],['Team meeting','<img src="assets/office-meeting.webp" alt="The office simulation during a team meeting">','Meeting simulation · Team members take turns following the agenda.','']]},
+{title:'LPM Itenas',role:'Solo Full-Stack Developer & UI/UX Designer',
 intro:'University quality staff need to find the right document and see which version they are opening.',
-sections:[['From Figma to the API','I designed the interface in Figma and built both the React frontend and Laravel REST API. Staff can browse categories, open a document, and follow its revision history.'],['Document controls','I used Laravel Sanctum for authentication, implemented role-based access, and added PDF watermarks. Staff can review earlier versions alongside the latest revision.']],
-tools:'Figma · React · TypeScript · Tailwind CSS · Laravel 11 · Sanctum',
+sections:[['From Figma to the API','I designed the interface in Figma, got it approved, then built the Laravel 11 REST API and the React frontend on my own. Staff can browse categories, open a document, and follow its revision history.'],['Document controls','I used Laravel Sanctum for authentication, set up admin roles, and added PDF watermarking. Staff can review earlier versions alongside the latest revision, and a news section offers filtering and pagination.']],
+tools:'Figma · Laravel 11 · PHP 8.2 · MySQL · React · TypeScript · Vite · Tailwind CSS',
 shots:[['Dashboard','<img src="assets/lpm-dashboard.webp" alt="Anonymized dashboard and mobile category list">','Dashboard and mobile view · Account details anonymized.','dash'],['UI design','<img src="assets/ed120298ac.webp" alt="Category design for the document library">','Interface design · Documents grouped by category.','']]},
-{title:'Insafi Sports',role:'Full-Stack Developer',
+{title:'Insafi Sports',role:'Owner & Full-Stack Developer',link:['Visit insafisports.com','https://insafisports.com'],
 intro:'Teams ordering custom jerseys need to compare designs and choose a fit before contacting the studio.',
-sections:[['The buying experience','Customers can browse jersey designs, check materials, and use a width measurement to find a size on their phone. The ordering guide explains what to do next.'],['Behind the catalog','I used Lovable for the React storefront and built the Laravel 12 backend for catalog management and orders. The admin interface gives the studio a place to maintain its catalog.']],
-tools:'TanStack Start · React · Tailwind CSS · shadcn/ui · Laravel 12',
+sections:[['The buying experience','Customers can browse jersey designs, check materials, and use a width measurement to find a size on their phone. The ordering guide explains what to do next.'],['Behind the catalog','Insafi Sports is my own sports brand. I built the catalog, ordering flow, and admin page in about two days, ready for traffic from Meta Ads. The React storefront runs on Vercel, with a Laravel 12 backend for catalog management and orders.']],
+tools:'React · Tailwind CSS · Laravel 12 · Vercel',
 shots:[['Storefront','<img src="assets/d400d364ed.webp" alt="Black and lime storefront with a custom sports jersey">','Insafi Sports · Desktop storefront.',''],['Mobile sizing','<img src="assets/e9b3598b84.webp" alt="Jersey size chart"><img src="assets/f274c57d91.webp" alt="Size finder"><img src="assets/ff4f14903e.webp" alt="Order guide">','Mobile flow · Compare measurements, find a size, and review the order steps.','phones']]},
 {title:'Wedding Invitation Game',role:'Interactive Web Developer',
-intro:'Guests can explore a wedding invitation at their own pace in a short browser game.',
-sections:[['Six stops along the way','Guests choose a character, then walk to the RSVP desk, photo gallery, event details, gifts, guest messages, and wedding stage.'],['Designed for thumbs','I built the game around touch controls, a cinematic opening, and sound. I created the illustrated assets individually with AI and combined them into a side-scrolling world.']],
+intro:'A mobile-first wedding invitation, played as a side-scrolling browser game.',
+sections:[['Six stops along the way','Guests choose a character and walk through illustrated scenes, meeting the couple as characters. Along the way they find the RSVP desk, photo gallery, event details, gifts, guest messages, and wedding stage.'],['Designed for thumbs','I built the game around touch controls, a cinematic opening, and sound. I created the illustrated assets individually with AI and combined them into a side-scrolling world.']],
 tools:'2D browser game · Touch controls · AI-assisted illustration',
 shots:[['Game view','<img src="assets/wedding-view.webp" alt="Illustrated wedding village on desktop and phone">','Desktop and mobile gameplay · Personal details omitted.',''],['Village','<img src="assets/wedding-village.webp" alt="Characters walking past village pavilions">','Gameplay preview · Guests move between stops using on-screen controls.','']]},
-{title:'Pak Kades / Kampung Nol',role:'Series Creator & Motion Developer',
+{title:'Pak Kades / Kampung Nol',role:'Series Creator & Motion Developer',link:['Watch on Instagram','https://www.instagram.com/pakkades.genz/'],
 intro:'A village chief faces a new problem each episode. His story needs to work on a phone, even with the sound off.',
-sections:[['Animation in React','I create and manage the series, using React and Remotion to compose scenes, character movement, and speech bubbles for a vertical screen.'],['From script to subtitles','I develop scripts with Claude and Codex, create voice tracks in ElevenLabs, and time the subtitles with SRT files. In the flood episode, a sudden warning changes the tone of the scene.']],
+sections:[['Animation in React','I create and run the series on Instagram, now at about 60K followers and more than 11 episodes. Each episode is composed in React and Remotion: scenes, character movement, and speech bubbles for a vertical screen.'],['From script to subtitles','I develop scripts with Claude and Codex, create voice tracks in ElevenLabs, and time the subtitles with SRT files. In the flood episode, a sudden warning changes the tone of the scene.']],
 tools:'Remotion · React · TypeScript · ElevenLabs · SRT',
 shots:[['Flood scene','<video poster="assets/5afa063bc5.webp" src="assets/097d45c182.mp4" muted playsinline loop controls preload="none" aria-label="Silent excerpt from the flood episode"></video>','Episode 14 · A four-second excerpt, shown without audio.','clip'],['Football field','<video poster="assets/c86585a43c.webp" src="assets/d6231ae3dd.mp4" muted playsinline loop controls preload="none" aria-label="Silent excerpt from the football episode"></video>','Episode 15 · A four-second excerpt, shown without audio.','clip']]}
 ];
@@ -751,19 +793,19 @@ function showSlide(n){
 function drawProject(n){
  active=n;paint(n);const project=projects[n],article=$('article',panel);
  $('.bar span',panel).textContent='Selected work · '+String(n+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0')
- article.innerHTML='<h2 id="caseName">'+project.title+'</h2><p class="statement">'+project.intro+'</p><dl class="meta"><div><dt>Role</dt><dd>'+project.role+'</dd></div><div><dt>Tools</dt><dd>'+project.tools+'</dd></div></dl><figure><div class="shot"></div><figcaption aria-live="polite"></figcaption></figure><div class="tabs" role="group" aria-label="Project views">'+project.shots.map(s=>'<button type="button">'+s[0]+'</button>').join('')+'</div>'+project.sections.map(([h,p])=>'<section class="note"><h3>'+h+'</h3><p>'+p+'</p></section>').join('');
+ article.innerHTML='<h2 id="caseName">'+project.title+'</h2><p class="statement">'+project.intro+'</p><dl class="meta"><div><dt>Role</dt><dd>'+project.role+'</dd></div><div><dt>Tools</dt><dd>'+project.tools+'</dd></div></dl>'+(project.link?'<a class="visit" href="'+project.link[1]+'" target="_blank" rel="noopener noreferrer">'+project.link[0]+'</a>':'')+'<figure><div class="shot"></div><figcaption aria-live="polite"></figcaption></figure><div class="tabs" role="group" aria-label="Project views">'+project.shots.map(s=>'<button type="button">'+s[0]+'</button>').join('')+'</div>'+project.sections.map(([h,p])=>'<section class="note"><h3>'+h+'</h3><p>'+p+'</p></section>').join('');
  all('.tabs button',panel).forEach((b,i)=>b.onclick=()=>showSlide(i))
  $('.next',panel).innerHTML='<span>Next project</span>'+projects[(n+1)%projects.length].title;
  showSlide(0);panel.scrollTop=0
  // Layered entrance from the right: deeper layers travel further, so they arrive with parallax depth
- if(!frozen)[['#caseName',50],['.statement',80],['.meta',105],['figure',170],['.tabs',120],['.note',95]].forEach(([s,d],i)=>
+ if(!frozen)[['#caseName',50],['.statement',80],['.meta',105],['.visit',105],['figure',170],['.tabs',120],['.note',95]].forEach(([s,d],i)=>
   all(s,article).forEach(el=>el.animate([{opacity:0,transform:`translateX(${d}px)`},{opacity:1,transform:'none'}],{duration:950,delay:90+i*40,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})))
 }
 // Drawer palette per project, sampled from its screenshots; every pair checked for WCAG AA contrast
 const themes=[
  {page:'#0f1c15',white:'#eef6ee',text:'#c2d3c6',muted:'#a6bcad',edge:'#2b4537',key:'#bffc4a',shot:'#183024',line:'#5b7d68'},
  {page:'#fbf2ea',white:'#2b1a10',text:'#4d3527',muted:'#765642',edge:'#ecd8c8',key:'#a8470f',shot:'#f3e2d4',line:'#9c7a62'},
- {page:'#0d1222',white:'#eef1f8',text:'#c3c9db',muted:'#a3abc4',edge:'#262e48',key:'#c8f53a',shot:'#1a2238',line:'#5a6593'},
+ {page:'#151314',white:'#f5f1f0',text:'#cfc8c6',muted:'#b0a7a4',edge:'#2f2a2b',key:'#ff6b5e',shot:'#221e1f',line:'#6b6062'},
  {page:'#fbf4e2',white:'#3a2414',text:'#5a3e2a',muted:'#7a5b44',edge:'#ecdcbc',key:'#9a3f1c',shot:'#f1e4c4',line:'#97814f'},
  {page:'#121c10',white:'#f1f4ea',text:'#c8d2bd',muted:'#aebba3',edge:'#2c3b26',key:'#f3c544',shot:'#1d2c18',line:'#61795a'}]
 const paint=n=>Object.entries(themes[n]).forEach(([k,v])=>panel.style.setProperty('--'+k,v))
@@ -930,11 +972,11 @@ function reveal(el){
   for(let [i,s] of ['.lower','.stairs','.upper'].entries())run($(s,el),[{opacity:0,transform:'translateY('+(i===2?-14:15)+'%)'},{opacity:1,transform:'translateY(0%)'}],{duration:1040,delay:100*i})
   run($('.office-copy',el),[{opacity:.26,transform:'translateX(-15px)'},{opacity:1,transform:'translateX(0)'}])
  }else if(el.classList.contains('project')){
-  let frame=$('.art',el);run(frame,[{clipPath:'inset(0 0 32% 0 round 13px)',opacity:.3,transform:'translateY(22px)'},{clipPath:'inset(0 0 0 0 round 13px)',opacity:1,transform:'translateY(0)'}])
+  let frame=$('.art',el);run(frame,[{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}])
   if($('.narrow',el))run($('.narrow',el),[{transform:'translateY(42%)'},{transform:'none'}],{delay:165})
   if($('.paper-portal',el))run($('.paper-portal',el),[{transform:'translate(-20%,24%) rotate(-4deg)'},{transform:'translate(0,0) rotate(5deg)'}],{delay:140})
   if($('.village',el))run($('.village',el),[{transform:'translateX(3%) scale(1.12)'},{transform:'none'}],{duration:1600})
- }else run(el,[{opacity:.22,transform:'translateY(24px)'},{opacity:1,transform:'none'}])
+ }else run(el,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}])
 }
 const watcher=new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
@@ -944,7 +986,7 @@ const watcher=new IntersectionObserver(entries=>{
   else if(isIntersecting){reveal(target);watcher.unobserve(target)}
  })
 },{threshold:.07})
-;[box,$('.game'),$('.films'),...all('.project,.outro,.services>div')].forEach(e=>watcher.observe(e))
+;[box,$('.game'),$('.films'),...all('.sectHead,#expertise>div:first-child,#experience>h2,.roles>li,.extra,.project,.outro,.reach,.services>div')].forEach(e=>watcher.observe(e))
 function sync(){
  html.classList.toggle('still',frozen);motion.setAttribute('aria-pressed',String(!frozen))
  $('span',motion).textContent=frozen?'Play motion':'Pause motion'
