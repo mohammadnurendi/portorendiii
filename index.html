@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mohammad Nurendi, full-stack developer, with a hanging ID badge">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/9831484c44.webp" as="image">
+<link rel="preload" href="assets/rendi-badge.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23bffc4a'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:DM;src:url('assets/76c500a4e4.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -381,7 +381,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .back-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#cfe0d3}
 .face:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#ffffff1c 47%,transparent 58%);transform:translateX(var(--sheen,0%))}
 .slot{flex:none;width:48px;height:8px;margin:14px auto 0;border-radius:8px;background:#060807;box-shadow:inset 0 1px 2px #000}
-.badge-photo{flex:1;width:100%;min-height:0;margin-top:6px;filter:grayscale(1) contrast(1.08)}
+.badge-photo{flex:1;width:calc(100% - 20px);min-height:0;margin:10px auto 10px;object-fit:cover;object-position:60% 30%;border-radius:8px;filter:grayscale(1) contrast(1.08)}
 .badge-meta{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:.9em 1.05em 1em;background:var(--key);color:#0b120a}
 .badge-meta b{display:block;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.05;letter-spacing:-.045em}
 .badge-meta small{display:block;margin-top:.3em;font-size:.78rem;letter-spacing:-.01em;opacity:.72}
@@ -514,14 +514,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    <div class="badge-in">
    <div class="face front">
    <span class="slot"></span>
-   <svg viewBox="236 118 552 640" preserveAspectRatio="xMidYMin slice" class="badge-photo" aria-hidden="true">
-    <defs>
-      <clipPath id="portrait-mask" clipPathUnits="userSpaceOnUse">
-       <path clip-rule="evenodd" d="M415.7 267Q415 252 426 228Q431 209 443 195Q459 175 483 166Q502 159 527 158Q558 155 574 175L576 182Q588 177 598 185Q605 184 611 195L616 197Q630 208 637.2 243L633 274L625 299Q632 304 629 324L625 345Q628 360 611 362L608 393Q617 398 618 411L626 417L636.5 435Q646 435 655 442L680 453Q685 452 695 461L714 469L735 482Q745 489 743 497Q755 506 762 541Q770 574 770 625L774 643L767 666L740 765Q749 801 747 852L736 877L739 943L729 1075L303 1079L334 967L337 924L341 862L339 825L342 800L331 801L306 808L251 774Q237 754 237 717Q228 702 242 665L242 640L257 616L269 608L272 599L278 596L285 571Q283 556 290 551L297 547L311 526L324 510L327 500L343 490Q350 462 370 463L397 462L412 459L431 459Q444 445 467 440L468 424L472 420L466 409Q450 394 444 373Q433 371 436 358L439 356L435 337L432 310L434 307L431 294L425 290Q419 280 416 271Z M348 486 Q361 468 397 466 L383 472 Q364 471 348 486Z"/>
-      </clipPath>
-    </defs>
-    <image x="0" y="0" width="1000" height="1200" href="assets/9831484c44.webp" clip-path="url(#portrait-mask)" />
-   </svg>
+   <img class="badge-photo" src="assets/rendi-badge.webp" alt="" width="600" height="698">
    <span class="badge-meta"><span><b>Mohammad Nurendi</b><small>Full-Stack Developer</small></span></span>
    </div>
    <div class="face back">
