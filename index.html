@@ -40,8 +40,8 @@ header,.foot,.bar,.outro,.sectHead,.keyline,.identity,nav,.stack,.location,.butt
 header{height:clamp(78px,6.5vw,104px);gap:3.1vw;border-bottom:1px solid var(--edge)}
 .identity{font-size:clamp(1.15rem,1.55vw,1.6rem);line-height:1.2;font-weight:700;letter-spacing:-.055em;gap:.6em;margin-right:auto;white-space:nowrap}
 nav{gap:2.9vw;font-size:1rem;letter-spacing:-.02em}
-nav a,.to-top{transition:color .3s}
-nav a:hover,.to-top:hover{color:var(--key)}
+nav a{transition:color .3s}
+nav a:hover{color:var(--key)}
 .button{width:fit-content;justify-content:center;font-size:clamp(1rem,1.26vw,1.25rem);font-weight:700;line-height:1.2;padding:.98em 1.55em;letter-spacing:-.032em;border-radius:100px;color:var(--ink);background:var(--key);transition:transform .35s var(--ease),color .3s,background .3s}
 .button:hover{transform:translateY(-3px);background:var(--white)}
 .button:active{transform:scale(.96)}
@@ -144,7 +144,7 @@ h2{font-size:clamp(2.1rem,3.35vw,3.55rem);margin-left:-.03em}
 .outro span{color:var(--key)}
 .foot{border-top:1px solid var(--edge);padding:1.9rem 0;color:#b6bbb4}
 .foot .identity{font-size:1rem}
-.to-top{font-size:1rem}
+.foot-note{font-size:1rem}
 @media(hover:hover) and (pointer:fine){
 .flagship:hover .upper{transform:translateY(-5%)}
 .flagship:hover .lower{transform:translateY(2%)}
@@ -266,7 +266,7 @@ h2{font-size:clamp(1.95rem,6.4vw,2.6rem)}
 .outro h2{font-size:clamp(2.4rem,10.5vw,4rem);max-width:9em}
 .outro .button{margin-top:24px}
 .foot{padding:1.3rem 0}
-.foot .identity,.to-top{font-size:.925rem}
+.foot .identity,.foot-note{font-size:.925rem}
 dialog{width:100vw;border:0}
 .bar{padding-top:max(13px,env(safe-area-inset-top))}
 }
@@ -288,7 +288,7 @@ header .button.outline{display:none}
 .intro p{font-size:1rem}
 .flagship .proj-name{font-size:1.9rem}
 .stack{font-size:.79rem}
-.foot .identity,.to-top{font-size:.825rem}
+.foot .identity,.foot-note{font-size:.825rem}
 }
 .still{scroll-behavior:auto}
 .still *,.still *:before,.still *:after,.still dialog::backdrop{animation:none!important;transition:none!important}
@@ -376,9 +376,9 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .badge.flipped .badge-in{--flip:180deg}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 50% 38%,#2f5a3e,#14241a 62%,#0d1611);box-shadow:inset 0 0 0 1px #ffffff1f,0 34px 60px -22px #000e,0 10px 22px -10px #000b}
 .back{transform:rotateY(180deg)}
-.back-label{margin:1.5em 1.15em .75em;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#a6bcad}
-.back-tools{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:.42em;padding:0 1.15em}
-.back-tools i{font-style:normal;padding:.3em .72em;border:1px solid #ffffff2e;border-radius:100px;font-size:clamp(.72rem,.85vw,.84rem);color:#e3ece4}
+.qr-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9em;padding:.6em 0}
+.qr{width:62%;max-height:100%;padding:7%;box-sizing:content-box;background:#f4f5ef;color:#0b120a;border-radius:10px;shape-rendering:crispEdges}
+.back-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#cfe0d3}
 .face:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#ffffff1c 47%,transparent 58%);transform:translateX(var(--sheen,0%))}
 .slot{flex:none;width:48px;height:8px;margin:14px auto 0;border-radius:8px;background:#060807;box-shadow:inset 0 1px 2px #000}
 .badge-photo{flex:1;width:100%;min-height:0;margin-top:6px;filter:grayscale(1) contrast(1.08)}
@@ -386,7 +386,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .badge-meta b{display:block;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.05;letter-spacing:-.045em}
 .badge-meta small{display:block;margin-top:.3em;font-size:.78rem;letter-spacing:-.01em;opacity:.72}
 /* Phones: small enough that the whole card hangs inside the first screen */
-@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta b{font-size:.92rem}.back-label{margin-top:1.2em}}
+@media(max-width:760px){.badge{width:min(46vw,220px)}.badge-meta b{font-size:.92rem}.qr{width:58%}}
 
 /* Availability badge */
 .status{display:flex;align-items:center;gap:.65em;width:fit-content;margin-bottom:1.5em;padding:.42em .95em .42em .8em;border:1px solid var(--edge);border-radius:100px;font-size:clamp(.84rem,.98vw,.98rem);color:#d6dbd3;letter-spacing:-.015em;animation:arrive .8s var(--ease) backwards}
@@ -462,7 +462,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .reach{list-style:none;margin:0;padding:0 0 clamp(40px,4vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .reach a{display:block;padding-top:1.1em;border-top:1px solid var(--edge);font-size:clamp(1rem,1.2vw,1.2rem);overflow-wrap:anywhere;transition:color .3s}
 .reach span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35em;transition:none}
-.reach a:after{content:' ↗';color:var(--key);display:inline-block;transition:transform .4s var(--ease)}
+.reach a:after{content:'↗';margin-left:.3em;color:var(--key);display:inline-block;transition:transform .4s var(--ease)}
 .reach a:hover{color:var(--key)}
 .reach a:hover:after{transform:translate(2px,-2px)}
 .visit{display:inline-block;margin:-10px 0 26px;color:var(--key);font-weight:700;font-size:1.05rem;border-bottom:1.5px solid currentColor;padding-bottom:2px}
@@ -480,7 +480,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .outro .ctas{margin-top:0;animation:none}
 .intro .ctas .button{margin-top:0;animation:none}
 .ctas .button.outline{font-size:clamp(1rem,1.26vw,1.25rem);font-weight:700;padding:calc(.98em - 1px) 1.55em;letter-spacing:-.032em}
-@media(max-width:760px){.intro .ctas{margin-top:1.3em}.outro .ctas{margin-top:24px}.outro .ctas .button{margin-top:0}}
+@media(max-width:760px){.intro .ctas{margin-top:1.3em}.outro .ctas{margin-top:24px;display:grid;grid-template-columns:1fr 1fr}.outro .ctas .button{margin-top:0;width:auto;font-size:.95rem;padding:.95em .6em}}
 .small-nav:not([hidden]) a{animation:arrive .5s var(--ease) backwards}
 .small-nav a:nth-child(2){animation-delay:.06s}
 .small-nav a:nth-child(3){animation-delay:.12s}
@@ -526,8 +526,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    </div>
    <div class="face back">
    <span class="slot"></span>
-   <span class="back-label">Tools I use</span>
-   <span class="back-tools"><i>React</i><i>TypeScript</i><i>Laravel</i><i>Node.js</i><i>Three.js</i><i>Remotion</i><i>Tailwind CSS</i><i>Figma</i><i>ElevenLabs</i></span>
+   <span class="qr-wrap"><svg class="qr" viewBox="0 0 33 33" aria-hidden="true"><path stroke="currentColor" d="M0 0.5h7m2 0h2m2 0h2m2 0h2m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h2m1 0h2m3 0h2m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h4m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h7m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h6m1 0h6m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h5m4 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h2m2 0h2m3 0h1m-25 1h1m5 0h1m1 0h2m1 0h4m2 0h2m3 0h2m1 0h2m2 0h3m-28 1h2m2 0h1m4 0h3m2 0h2m3 0h1m4 0h4m-32 1h5m1 0h4m1 0h1m1 0h3m4 0h1m1 0h1m1 0h1m3 0h1m1 0h2m-32 1h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h5m1 0h1m-33 1h2m1 0h1m1 0h2m1 0h2m1 0h3m3 0h3m5 0h3m3 0h2m-33 1h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h3m3 0h5m2 0h3m-28 1h5m5 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m-32 1h6m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m3 0h3m2 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-33 1h3m4 0h2m2 0h1m1 0h4m1 0h3m2 0h4m2 0h4m-33 1h3m2 0h2m1 0h2m2 0h2m1 0h1m1 0h7m1 0h1m1 0h1m1 0h2m1 0h1m-33 1h2m1 0h2m2 0h1m4 0h3m1 0h1m1 0h3m1 0h2m4 0h4m-29 1h1m1 0h5m1 0h1m2 0h2m2 0h3m3 0h2m2 0h2m1 0h1m-32 1h3m2 0h1m4 0h3m5 0h4m1 0h1m4 0h2m-30 1h1m2 0h4m1 0h3m6 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-32 1h1m2 0h1m5 0h2m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m2 0h2m1 0h1m-33 1h2m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h2m3 0h5m3 0h1m-25 1h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m4 0h1m5 0h4m1 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h2m2 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h2m2 0h1m1 0h1m2 0h3m1 0h2m-33 1h1m5 0h1m5 0h3m3 0h2m3 0h1m1 0h1m1 0h2m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg><span class="back-label">Scan to hire me</span></span>
    <span class="badge-meta"><span><b>Available for new projects</b><small>Hire me on Upwork</small></span></span>
    </div>
    </div>
@@ -620,9 +619,9 @@ a,button{-webkit-tap-highlight-color:transparent}
   <li><a href="mailto:rozerrendi@gmail.com"><span>Email</span>rozerrendi@gmail.com</a></li>
   <li><a href="https://github.com/mohammadnurendi" target="_blank" rel="noopener noreferrer"><span>GitHub</span>mohammadnurendi</a></li>
   <li><a href="https://www.instagram.com/itsnuyee/" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@itsnuyee</a></li>
-  <li><a href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5" target="_blank" rel="noopener noreferrer"><span>Upwork</span>Mohammad Nurendi</a></li>
+  <li><a href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5" target="_blank" rel="noopener noreferrer"><span>Upwork</span>Freelancer profile</a></li>
  </ul>
- <div class="foot"><a href="#top" class="identity">Mohammad Nurendi</a><a href="#top" class="to-top">Back to top</a></div>
+ <div class="foot"><span class="identity">© 2026 Mohammad Nurendi</span><span class="foot-note">Based in Indonesia</span></div>
 </footer>
 </div>
 <dialog id="detail" aria-labelledby="caseName">
