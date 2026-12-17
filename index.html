@@ -111,6 +111,7 @@ h2{font-size:clamp(2.1rem,3.35vw,3.55rem);margin-left:-.03em}
 .keyline{margin-top:1em;gap:14px}
 .keyline svg,.services svg{width:1.35em;height:1.35em;flex:none;transition:transform .56s var(--ease),color .35s}
 .kind{font-size:clamp(1rem,1.28vw,1.3rem);color:#b6bcb6;margin-top:.23em;letter-spacing:-.025em}
+.tech{font-size:clamp(.86rem,.98vw,.98rem);color:#959b94;margin-top:.4em;letter-spacing:-.01em}
 .lpm{background:linear-gradient(120deg,#f4bf93,#ffe0c8 48%,#e9ad7e)}
 .paper,.paper-portal,.wide,.narrow{position:absolute;box-shadow:0 25px 46px -19px #26150b99,0 2px 7px #7951322e;border-radius:8px}
 .paper{width:79%;top:9%;left:8%;transform:rotate(-4deg);border:3px solid #fff}
@@ -440,12 +441,6 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
 
 
-/* Badge hint, hidden once the card has been touched */
-.hint{position:absolute;top:10px;left:calc(50% + 22px);z-index:2;font-size:.8rem;color:var(--muted);letter-spacing:-.01em;pointer-events:none;white-space:nowrap;animation:arrive .8s 1.8s var(--ease) backwards;transition:opacity .5s}
-.hint:before{content:'← ';color:var(--key)}
-.hint .mouse{display:none}
-@media(hover:hover) and (pointer:fine){.hint .touch{display:none}.hint .mouse{display:inline}}
-.figure.touched .hint{opacity:0}
 
 /* Touch screens get no hover, so give them press feedback and a light sweep on the main buttons */
 a,button{-webkit-tap-highlight-color:transparent}
@@ -467,6 +462,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .roles ul{margin:.9em 0 0;padding:0;list-style:none;color:var(--muted);font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.5}
 .roles ul li{position:relative;padding-left:1.1em}
 .roles ul li+li{margin-top:.35em}
+.inline{color:var(--white);text-decoration:underline;text-decoration-color:var(--key);text-underline-offset:3px}
+.inline:hover{color:var(--key)}
 .roles ul li:before{content:'';position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--key)}
 .extra{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--gap);margin-top:.6em;padding-top:1.6em;border-top:1px solid #313732}
 .extra .label{font-size:.8rem;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.9em}
@@ -494,6 +491,12 @@ a,button{-webkit-tap-highlight-color:transparent}
  .reach a{padding:1em 0 1.1em}
 }
 @media(max-width:505px){.reach{grid-template-columns:1fr}}
+/* Button pairs: main action plus Download CV at the same height */
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.62em;animation:arrive .9s .39s var(--ease) backwards}
+.outro .ctas{margin-top:0;animation:none}
+.intro .ctas .button{margin-top:0;animation:none}
+.ctas .button.outline{font-size:clamp(1rem,1.26vw,1.25rem);font-weight:700;padding:calc(.98em - 1px) 1.55em;letter-spacing:-.032em}
+@media(max-width:760px){.intro .ctas{margin-top:1.3em}.outro .ctas{margin-top:24px}.outro .ctas .button{margin-top:0}}
 .small-nav:not([hidden]) a{animation:arrive .5s var(--ease) backwards}
 .small-nav a:nth-child(2){animation-delay:.06s}
 .small-nav a:nth-child(3){animation-delay:.12s}
@@ -518,11 +521,10 @@ a,button{-webkit-tap-highlight-color:transparent}
    <div class="status"><i aria-hidden="true"></i>Available for new projects</div>
    <h1 id="role"><span><b>Mohammad</b></span> <span><b>Nurendi.</b></span></h1><div class="role-title">AI-Accelerated Full-Stack Developer</div>
    <p>I build the web apps a business runs on: document portals, storefronts, and AI agents that draft customer replies for a person to approve.</p>
-   <a class="button primary" href="#work">Explore my work</a>
+   <div class="ctas"><a class="button primary" href="#work">Explore my work</a><a class="button outline" href="assets/CV_Mohammad_Nurendi.pdf" download>Download CV</a></div>
   </div>
   <div class="figure">
    <canvas id="sculpture" width="1100" height="922" aria-hidden="true"></canvas>
-   <span class="hint" aria-hidden="true"><span class="touch">Tap to flip, drag to swing</span><span class="mouse">Click to flip, drag to swing</span></span>
    <svg class="strap" aria-hidden="true"><path class="band"/><path class="stitch"/><circle class="pin" r="6"/></svg>
    <div class="badge" role="button" tabindex="0" aria-pressed="false" aria-label="Mohammad Nurendi, Full-Stack Developer. ID badge: press to flip it, drag or use the arrow keys to swing it.">
    <div class="badge-in">
@@ -550,15 +552,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 
  </section>
  <section class="work" id="work" aria-labelledby="selected">
-  <div class="sectHead"><h2 id="selected">Selected work</h2>
-  <button id="motion" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path id="play" d="M6 3v18l15-9z"/></svg><span>Pause motion</span></button></div>
+  <div class="sectHead"><h2 id="selected">Selected work</h2></div>
   <button type="button" data-case="0" class="flagship project" aria-haspopup="dialog" aria-label="View AI Office Management">
    <span class="office-copy"><span class="proj-name">AI Office Management</span>
    <span class="proj-line">Four AI agents help a jersey studio draft replies, analyze ads, and take meeting notes.</span>
    <span class="stack">React <i></i> Three.js <i></i> Node.js</span>
    <span class="view">View project</span></span>
    <span class="model-wrap">
-    <span class="model" aria-hidden="true"><img class="layer lower" src="assets/9ee22ab6a8.webp" alt=""><img class="layer upper" src="assets/40dbb7b45a.webp" alt=""><img class="layer stairs" src="assets/5e5a08f4a3.webp" alt=""></span>
+    <span class="model" aria-hidden="true"><img class="layer lower" src="assets/9ee22ab6a8.webp" alt="AI agents working in a 3D office for a jersey studio"><img class="layer upper" src="assets/40dbb7b45a.webp" alt=""><img class="layer stairs" src="assets/5e5a08f4a3.webp" alt=""></span>
     <span class="model-note">Simulation · Sample data</span>
    </span>
   </button>
@@ -570,11 +571,13 @@ a,button{-webkit-tap-highlight-color:transparent}
     </span>
     <span class="keyline"><span class="proj-name">LPM Itenas</span><svg aria-hidden="true"><use href="#plus"/></svg></span>
     <span class="kind">University document management</span>
+    <span class="tech">Laravel 11 · React · TypeScript · MySQL</span>
    </button>
    <button class="project" type="button" aria-haspopup="dialog" data-case="2" aria-label="View Insafi Sports">
     <span class="art sports"><img loading="lazy" class="wide" src="assets/d400d364ed.webp" alt="Insafi Sports storefront"><img loading="lazy" class="narrow" src="assets/62b43ab7af.webp" alt="Jersey designs on a phone"></span>
     <span class="keyline"><span class="proj-name">Insafi Sports</span><svg aria-hidden="true"><use href="#plus"/></svg></span>
     <span class="kind">Custom jersey catalog and ordering</span>
+    <span class="tech">React · Tailwind CSS · Laravel 12 · Vercel</span>
    </button>
    <button class="project" type="button" aria-haspopup="dialog" data-case="3" aria-label="View Wedding Invitation Game">
     <span class="art game">
@@ -640,6 +643,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     </span>
     <span class="keyline"><span class="proj-name">Wedding Invitation Game</span><svg aria-hidden="true"><use href="#plus"/></svg></span>
     <span class="kind">Mobile-first browser game</span>
+    <span class="tech">2D browser game · Touch controls · AI-assisted illustration</span>
    </button>
    <button class="project" type="button" aria-haspopup="dialog" data-case="4" aria-label="View Pak Kades, Kampung Nol">
     <span class="art films">
@@ -649,12 +653,13 @@ a,button{-webkit-tap-highlight-color:transparent}
     </span>
     <span class="keyline"><span class="proj-name">Pak Kades / Kampung Nol</span><svg aria-hidden="true"><use href="#plus"/></svg></span>
     <span class="kind">Animated Instagram series, about 60K followers</span>
+    <span class="tech">Remotion · React · TypeScript · ElevenLabs</span>
    </button>
   </div>
  </section>
  <section id="expertise" aria-labelledby="expertiseTitle">
   <div><h2 id="expertiseTitle">Expertise</h2>
-  <div class="tools-run"><ul aria-label="Tools I use"><li>React</li><li>TypeScript</li><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Node.js</li><li>Vite</li><li>Three.js</li><li>Remotion</li><li>Tailwind CSS</li><li>Figma</li><li>Flutter</li><li>Python</li><li>ElevenLabs</li><li aria-hidden="true">React</li><li aria-hidden="true">TypeScript</li><li aria-hidden="true">Laravel</li><li aria-hidden="true">PHP</li><li aria-hidden="true">MySQL</li><li aria-hidden="true">Node.js</li><li aria-hidden="true">Vite</li><li aria-hidden="true">Three.js</li><li aria-hidden="true">Remotion</li><li aria-hidden="true">Tailwind CSS</li><li aria-hidden="true">Figma</li><li aria-hidden="true">Flutter</li><li aria-hidden="true">Python</li><li aria-hidden="true">ElevenLabs</li></ul></div></div>
+  <div class="tools-run"><ul aria-label="Tools I use"><li>React</li><li>TypeScript</li><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Node.js</li><li>Vite</li><li>Three.js</li><li>Remotion</li><li>Tailwind CSS</li><li>Figma</li><li>Flutter</li><li>Python</li><li>ElevenLabs</li></ul></div></div>
   <div class="services">
    <div><h3><button aria-expanded="true" aria-controls="s1">Full-stack development<svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
     <div class="fold" id="s1"><p>I take a workflow from a Figma design to a working React interface and Laravel API. For LPM Itenas, that included access rules, revision history, and PDF watermarks.</p></div></div>
@@ -671,7 +676,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <li><p class="when">Nov 2025 – May 2026</p><h3>Full-Stack Developer &amp; UI/UX Designer <span>Internship</span></h3><p class="org">UPT TIK, Institut Teknologi Nasional (Itenas) Bandung</p>
      <ul><li>Designed and built the LPM Itenas Document Management System solo, from Figma design and approval to backend and frontend.</li><li>Built the Laravel 11 REST API from scratch: Sanctum auth, admin roles, API resources, form requests and seeders.</li><li>Built React, TypeScript and Tailwind features: PDF watermarking, document revision history, news filtering and paginated articles.</li><li>Used Claude as a pair programmer to speed up backend work and debugging.</li></ul></li>
     <li><p class="when">Nov 2024 – Present</p><h3>Owner, Web &amp; AI Workflow Builder</h3><p class="org">Insafi Sports</p>
-     <ul><li>Built the jersey catalog and ordering website for traffic from Meta Ads.</li><li>Designed a three-layer AI agent setup (ads, customer service, management) that takes customers from first chat to closing.</li></ul></li>
+     <ul><li>Built the jersey catalog and ordering website, <a class="inline" href="https://insafisports.com" target="_blank" rel="noopener noreferrer">insafisports.com</a>, for traffic from Meta Ads.</li><li>Designed a three-layer AI agent setup (ads, customer service, management) that takes customers from first chat to closing.</li></ul></li>
     <li><p class="when">Nov 2024 – Dec 2024</p><h3>UI Designer</h3><p class="org">Universitas Muhammadiyah Bandung</p>
      <ul><li>Designed the interface for a radio broadcasting platform, from user flow and wireframes to interactive prototypes.</li></ul></li>
    </ol>
@@ -683,11 +688,11 @@ a,button{-webkit-tap-highlight-color:transparent}
  </section>
 </main>
 <footer id="contact">
- <div class="outro"><h2>Have a project in mind?<br> Let’s build it<span>.</span></h2><a class="button primary" target="_blank" rel="noopener noreferrer" href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5">Hire me on Upwork</a></div>
+ <div class="outro"><h2>Have a project in mind?<br> Let’s build it<span>.</span></h2><div class="ctas"><a class="button primary" target="_blank" rel="noopener noreferrer" href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5">Hire me on Upwork</a><a class="button outline" href="assets/CV_Mohammad_Nurendi.pdf" download>Download CV</a></div></div>
  <ul class="reach" aria-label="Contact links">
   <li><a href="mailto:rozerrendi@gmail.com"><span>Email</span>rozerrendi@gmail.com</a></li>
   <li><a href="https://github.com/mohammadnurendi" target="_blank" rel="noopener noreferrer"><span>GitHub</span>mohammadnurendi</a></li>
-  <li><a href="https://www.instagram.com/pakkades.genz/" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@pakkades.genz</a></li>
+  <li><a href="https://www.instagram.com/itsnuyee/" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@itsnuyee</a></li>
   <li><a href="https://www.upwork.com/freelancers/~01b8d8c907a2ca77f5" target="_blank" rel="noopener noreferrer"><span>Upwork</span>Mohammad Nurendi</a></li>
  </ul>
  <div class="foot"><a href="#top" class="identity">Mohammad Nurendi</a><a href="#top" class="to-top">Back to top</a></div>
@@ -695,7 +700,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </div>
 <dialog id="detail" aria-labelledby="caseName">
  <div class="drawer">
-  <div class="bar"><span>Selected work</span><button class="close" type="button" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+  <div class="bar"><span></span><button class="close" type="button" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
   <article></article>
   <div class="nextrow"><button type="button" class="next"></button></div>
  </div>
@@ -724,7 +729,7 @@ function sculpt(el,t=0,mx=0,my=0,start=0,scroll=0){
 }
 
 const $=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>[...p.querySelectorAll(s)];
-const html=document.documentElement,panel=$('#detail'),motion=$('#motion'),nav=$('#smNav'),menu=$('.toggle'),sculpture=$('#sculpture'),box=$('.figure'),preference=matchMedia('(prefers-reduced-motion: reduce)');
+const html=document.documentElement,panel=$('#detail'),nav=$('#smNav'),menu=$('.toggle'),sculpture=$('#sculpture'),box=$('.figure'),preference=matchMedia('(prefers-reduced-motion: reduce)');
 const fixed=location.hash==='#poster';
 let frozen=preference.matches,visible=true,active=0,slide=0,closing,elapsed=0,ex=0,ey=0,x=0,y=0,loop=0,prev=0,lastPaint=0,entry=true;
 const projects=[
@@ -764,6 +769,7 @@ function toggleMenu(show){
 menu.onclick=()=>toggleMenu(nav.hidden)
 document.addEventListener('click',e=>{if(!nav.hidden&&!menu.contains(e.target))toggleMenu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){toggleMenu(false);menu.focus()}})
+{const run=$('.tools-run ul');run.insertAdjacentHTML('beforeend',[...run.children].map(li=>'<li aria-hidden="true">'+li.textContent+'</li>').join(''))} // second copy makes the loop seamless
 all('.services button').forEach(btn=>{
  const region=document.getElementById(btn.getAttribute('aria-controls'))
  region.setAttribute('aria-hidden',btn.getAttribute('aria-expanded')!=='true')
@@ -935,7 +941,6 @@ badge.onkeydown=e=>{ // Enter/Space flip like a button; arrows stand in for the 
  e.preventDefault();if(canRun()){pts[SEG+1].px-=push;wake()}
 }
 hangMeasure();hangPlace(canRun()?1:0);hangDraw();badge.classList.add('live')
-badge.addEventListener('pointerdown',()=>box.classList.add('touched'));badge.addEventListener('keydown',()=>box.classList.add('touched'))
 
 // Name: one inline-block per letter, so the letters rise in turn and can wave (once on load, again on tap)
 const title=$('#role');title.setAttribute('aria-label',title.textContent.replace(/\s+/g,' ').trim())
@@ -988,8 +993,7 @@ const watcher=new IntersectionObserver(entries=>{
 },{threshold:.07})
 ;[box,$('.game'),$('.films'),...all('.sectHead,#expertise>div:first-child,#experience>h2,.roles>li,.extra,.project,.outro,.reach,.services>div')].forEach(e=>watcher.observe(e))
 function sync(){
- html.classList.toggle('still',frozen);motion.setAttribute('aria-pressed',String(!frozen))
- $('span',motion).textContent=frozen?'Play motion':'Pause motion'
+ html.classList.toggle('still',frozen)
  if(!canRun()||!visible||panel.open){
   cancelAnimationFrame(loop);loop=0;prev=0
   if(frozen){$('.intro').classList.add('done');running.forEach(job=>job.finish());entry=false}
@@ -997,7 +1001,6 @@ function sync(){
  if(frozen){grab=null;hangPlace(0);hangDraw()}else wake()
  videos()
 }
-motion.onclick=()=>{frozen=!frozen;html.classList.toggle('enabled',!frozen);sync()}
 preference.addEventListener('change',e=>{frozen=e.matches;html.classList.remove('enabled');sync()})
 document.addEventListener('visibilitychange',sync)
 new ResizeObserver(resize).observe(box)
